@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # The install (ADR 0025): a prebuilt, checksummed binary, pinned in THIS file. Edit the four
       # pin lines at the top of the script below -- the version and the rev of the release and the SHA-256
       # of each target's tarball; take them from the release `v<VERSION>` and its `.sha256` assets the first
@@ -289,7 +289,7 @@ jobs:
           fi
       - name: keep the views for the reviewing agent
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: req-views
           path: req-views/

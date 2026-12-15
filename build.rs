@@ -69,7 +69,7 @@ use build_identity::Cleanliness;
 
 fn main() {
     // Unconditional, so `env!("REQ_BUILD_SHA")` always resolves in `src/main.rs`.
-    println!("cargo:rustc-env=REQ_BUILD_SHA={}", resolve_identity());
+    println!("cargo::rustc-env=REQ_BUILD_SHA={}", resolve_identity());
     watch_inputs();
 }
 
@@ -155,7 +155,7 @@ fn watch_inputs() {
         if let Ok(path) = std::str::from_utf8(path)
             && !path.is_empty()
         {
-            println!("cargo:rerun-if-changed={path}");
+            println!("cargo::rerun-if-changed={path}");
         }
     }
 }
@@ -165,7 +165,7 @@ fn watch_inputs() {
 /// loose ref — is watched when present and silently skipped when not.
 fn watch_if_present(path: &std::path::Path) {
     if path.exists() {
-        println!("cargo:rerun-if-changed={}", path.display());
+        println!("cargo::rerun-if-changed={}", path.display());
     }
 }
 

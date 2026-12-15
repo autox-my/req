@@ -457,8 +457,8 @@ pub fn run(args: &[String], root: &std::path::Path) -> i32 {
                 }
             };
             // The refusal *is* this command's report, so it goes on stdout with the rest of it —
-            // the `filled …` lines, the listing and the verdict — exactly as `canon --fill` prints
-            // its `REFUSED` report. Only the read/parse failures above stay on stderr.
+            // the `filled …` lines, the listing and the verdict. Only the read/parse failures
+            // above stay on stderr.
             println!(
                 "[{}] refusing to fill: {remedy}; no file is written",
                 judgement.as_str()

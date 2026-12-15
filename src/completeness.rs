@@ -194,13 +194,6 @@ pub struct DanglingFieldRef {
     pub target: String,
 }
 
-/// The two field findings of a corpus with kinds (ADR 0056 decision 4), over some rows.
-#[derive(Debug, Default, Clone, PartialEq, Eq)]
-pub struct FieldFindings {
-    pub missing_field: Vec<MissingField>,
-    pub dangling_field_ref: Vec<DanglingFieldRef>,
-}
-
 /// The claims of `rows` whose kind declares a required field they do not carry, sorted by claim and field. A
 /// claim with no kind has no declaration to miss, and a kind the declarations lack was already refused at load.
 pub fn missing_fields(
