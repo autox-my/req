@@ -1,8 +1,8 @@
 {
   "schema": "req.drift-picture/1",
   "overlay": "docs/architecture/drift/tightening/overlay.json",
-  "overlay_sha256": "673340a399e54effd8d6d6880289f379cada6986a35dd09b97fe81bb4f9ace84",
-  "png_sha256": "ffde02857cf1505bdf23aa082b51fab4a07361b8a21b9d05d2af5ebb8ebf0ca8",
+  "overlay_sha256": "c75ba24099ea168cc59047b6daf189ab14c417a3ce3996a59d75ce5510832a87",
+  "png_sha256": "2c4190159c27d95bd9d5f10f98d0aa18ddb2c2e657c4ef24e47e689e306046ec",
   "viewBox": [
     970,
     762

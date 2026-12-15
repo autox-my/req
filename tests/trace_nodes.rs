@@ -337,7 +337,7 @@ fn two_runs_give_identical_bytes() {
 /// the golden is a literal, captured once from that build and never from this one. (A Tier-1 rules bump moves the
 /// header's `rules_v` and identity, and this literal with it.)
 const BASE_TRACE_OUT: &str = "\
-<!-- req projection: generator=req trace | rules_v=9 | selection=none | claims=3 | identity=sha256:e6f633104bc65598f15e318fbc27587949916e2652f00d93691a0c87d3861bf7 -->
+<!-- req projection: generator=req trace | rules_v=10 | selection=none | claims=3 | identity=sha256:e6f633104bc65598f15e318fbc27587949916e2652f00d93691a0c87d3861bf7 -->
 # Traceability: (no context: nothing is decided by the caller)
 edges are stored once, on the outgoing side (REQ-0020); the incoming
 view below is derived by traversal, never stored

@@ -170,9 +170,9 @@ fn this_build_writes_claim_schema_4_and_rules_v_stays_9() {
             .map(|l| l.split_whitespace().last().unwrap_or_default().to_string())
     };
     assert_eq!(line("claim_schema").as_deref(), Some("req.claim/4"));
-    assert_eq!(line("rules_v").as_deref(), Some("9"), "no rules bump");
+    assert_eq!(line("rules_v").as_deref(), Some("10"));
     assert_eq!(req::canon::claim_schema(), "req.claim/4");
-    assert_eq!(req::canon::RULES_V, 9);
+    assert_eq!(req::canon::RULES_V, 10);
     assert_eq!(req::canon::READS_AS_IS, &[2, 3]);
 }
 

@@ -137,7 +137,7 @@ against what was signed.
 > Deterministic canonicalization yields **zero false merges** on the corpora that measured it:
 > the seed parity corpus with its adversarial traps, and the external families
 > (`external-v1` to `external-v4`, other projects' real requirements prose, pinned by commit).
-> At rules v9 no not-equivalent pair in those corpora shares an address.
+> At rules v10 no not-equivalent pair in those corpora shares an address.
 
 A false merge silently deletes a requirement. A false split is noise. That asymmetry shapes
 everything: the gate is zero false merges, it runs on every commit, and it has never been
@@ -196,7 +196,7 @@ Git-native storage is table stakes, not the moat.
 
 ## Status
 
-- **Tier-1 is built and measured.** `RULES_V 9`, 40 dogfood claims — req's own requirements,
+- **Tier-1 is built and measured.** `RULES_V 10`, 40 dogfood claims — req's own requirements,
   written in req's own format — and nine corpora gated on every commit: the seed parity corpus,
   four external corpora and four direction gold sets, the last eight built from real requirements
   prose from other projects, pinned by commit (the pairs direction-v4 adds from PURE by their Zenodo record and its

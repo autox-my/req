@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:0f8645db-8ed0-5a4c-bebb-2e0e1120a6ba",
+  "serialNumber": "urn:uuid:c50f5b44-d7a2-5558-9d7d-77f7fc515607",
   "version": 1,
   "metadata": {
     "tools": {
@@ -37,7 +37,7 @@
       },
       {
         "name": "req:lock-sha256",
-        "value": "acdf0d0c375139d596ca29207176e0a59112e5bfc674a5b85d6404661dff1850"
+        "value": "fe1eb8476c8a868935cd0e665dcdeb099d2d49d1368b4d9e18df2022ace31581"
       },
       {
         "name": "req:scope",
@@ -548,20 +548,20 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/serde@1.0.229",
+      "bom-ref": "pkg:cargo/serde@1.0.230",
       "name": "serde",
-      "version": "1.0.229",
+      "version": "1.0.230",
       "scope": "required",
       "licenses": [
         {
           "expression": "MIT OR Apache-2.0"
         }
       ],
-      "purl": "pkg:cargo/serde@1.0.229",
+      "purl": "pkg:cargo/serde@1.0.230",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+          "content": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
         }
       ],
       "externalReferences": [
@@ -573,20 +573,20 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/serde_core@1.0.229",
+      "bom-ref": "pkg:cargo/serde_core@1.0.230",
       "name": "serde_core",
-      "version": "1.0.229",
+      "version": "1.0.230",
       "scope": "required",
       "licenses": [
         {
           "expression": "MIT OR Apache-2.0"
         }
       ],
-      "purl": "pkg:cargo/serde_core@1.0.229",
+      "purl": "pkg:cargo/serde_core@1.0.230",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+          "content": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
         }
       ],
       "externalReferences": [
@@ -598,20 +598,20 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/serde_derive@1.0.229",
+      "bom-ref": "pkg:cargo/serde_derive@1.0.230",
       "name": "serde_derive",
-      "version": "1.0.229",
+      "version": "1.0.230",
       "scope": "excluded",
       "licenses": [
         {
           "expression": "MIT OR Apache-2.0"
         }
       ],
-      "purl": "pkg:cargo/serde_derive@1.0.229",
+      "purl": "pkg:cargo/serde_derive@1.0.230",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+          "content": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
         }
       ],
       "externalReferences": [
@@ -623,20 +623,20 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/serde_json@1.0.151",
+      "bom-ref": "pkg:cargo/serde_json@1.0.157",
       "name": "serde_json",
-      "version": "1.0.151",
+      "version": "1.0.157",
       "scope": "required",
       "licenses": [
         {
           "expression": "MIT OR Apache-2.0"
         }
       ],
-      "purl": "pkg:cargo/serde_json@1.0.151",
+      "purl": "pkg:cargo/serde_json@1.0.157",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
+          "content": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
         }
       ],
       "externalReferences": [
@@ -971,8 +971,8 @@
       "ref": "pkg:cargo/req@0.6.0",
       "dependsOn": [
         "pkg:cargo/rust_decimal@1.43.0",
-        "pkg:cargo/serde@1.0.229",
-        "pkg:cargo/serde_json@1.0.151",
+        "pkg:cargo/serde@1.0.230",
+        "pkg:cargo/serde_json@1.0.157",
         "pkg:cargo/sha2@0.10.9",
         "pkg:cargo/unicode-normalization@0.1.25",
         "pkg:cargo/yaml_serde@0.10.7"
@@ -983,7 +983,7 @@
       "dependsOn": [
         "pkg:cargo/arrayvec@0.7.8",
         "pkg:cargo/num-traits@0.2.19",
-        "pkg:cargo/serde@1.0.229"
+        "pkg:cargo/serde@1.0.230"
       ]
     },
     {
@@ -991,18 +991,18 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/serde@1.0.229",
+      "ref": "pkg:cargo/serde@1.0.230",
       "dependsOn": [
-        "pkg:cargo/serde_core@1.0.229",
-        "pkg:cargo/serde_derive@1.0.229"
+        "pkg:cargo/serde_core@1.0.230",
+        "pkg:cargo/serde_derive@1.0.230"
       ]
     },
     {
-      "ref": "pkg:cargo/serde_core@1.0.229",
+      "ref": "pkg:cargo/serde_core@1.0.230",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/serde_derive@1.0.229",
+      "ref": "pkg:cargo/serde_derive@1.0.230",
       "dependsOn": [
         "pkg:cargo/proc-macro2@1.0.107",
         "pkg:cargo/quote@1.0.47",
@@ -1010,11 +1010,11 @@
       ]
     },
     {
-      "ref": "pkg:cargo/serde_json@1.0.151",
+      "ref": "pkg:cargo/serde_json@1.0.157",
       "dependsOn": [
         "pkg:cargo/itoa@1.0.18",
         "pkg:cargo/memchr@2.8.3",
-        "pkg:cargo/serde_core@1.0.229",
+        "pkg:cargo/serde_core@1.0.230",
         "pkg:cargo/zmij@1.0.23"
       ]
     },
@@ -1063,7 +1063,7 @@
         "pkg:cargo/itoa@1.0.18",
         "pkg:cargo/libyaml-rs@0.3.0",
         "pkg:cargo/ryu@1.0.23",
-        "pkg:cargo/serde@1.0.229"
+        "pkg:cargo/serde@1.0.230"
       ]
     },
     {
