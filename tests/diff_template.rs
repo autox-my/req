@@ -184,8 +184,8 @@ fn the_checkout_has_the_full_history() {
     let lines = code_lines(&text);
     let at = lines
         .iter()
-        .position(|line| line.trim() == "- uses: actions/checkout@v4")
-        .expect("the workflow checks the repository out with actions/checkout@v4");
+        .position(|line| line.trim() == "- uses: actions/checkout@v7")
+        .expect("the workflow checks the repository out with actions/checkout@v7");
     let next = &lines[at + 1..];
     assert_eq!(
         next.first().map(|line| line.trim()),
@@ -393,7 +393,7 @@ fn the_install_comes_first_and_cannot_mask_a_failure() {
         "the installed req is put on PATH before the step that calls it"
     );
     assert!(
-        position("actions/checkout@v4") < position(INSTALL_STEP_NAME),
+        position("actions/checkout@v7") < position(INSTALL_STEP_NAME),
         "the checkout comes first"
     );
 }

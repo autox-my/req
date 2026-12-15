@@ -321,7 +321,7 @@ impl Drop for Fixture {
 /// `compare`'s own docstring promises exit 3 for "a claim that will not load". A side whose
 /// declared format this build does not write is exactly that: nothing inside it was compared to
 /// anything, so classifying it would report a direction over a parse that was never judged —
-/// and `req canon --verify` on the same file already exits 3.
+/// and `req canon` on the same file already exits 3.
 #[test]
 fn a_side_declaring_a_format_this_build_cannot_establish_is_not_judged() {
     let f = Fixture::new("a2-foreign-schema")

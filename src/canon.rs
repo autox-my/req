@@ -2371,15 +2371,6 @@ pub fn run_claim_diagnostics_at(root: &std::path::Path) -> i32 {
     run_claim_diagnostics_with_options(root, false, false)
 }
 
-/// [`run_claim_diagnostics_at`] with the opt-in `--fail-on-flag` (issue #106): the same output on
-/// stdout, and a flagged pin on **any** claim — applying in some variant or not — exits 1, naming
-/// the claims on stderr. It answers "is any pin wrong" before test evidence exists; it is not a
-/// release verdict, so a clean run says so and never prints the gate's word `PASS`. A corpus that
-/// cannot be read stays 3 either way.
-pub fn run_claim_diagnostics_with(root: &std::path::Path, fail_on_flag: bool) -> i32 {
-    run_claim_diagnostics_with_options(root, fail_on_flag, false)
-}
-
 /// The diagnostics, plus the opt-in `--by-area` summary (issue #88): a deterministic work list of
 /// claims, structured/unstructured counts and lint counts, grouped by the claim's `area`.
 pub fn run_claim_diagnostics_with_options(

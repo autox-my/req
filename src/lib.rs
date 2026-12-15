@@ -45,17 +45,17 @@ pub mod junit;
 pub mod kinds;
 pub mod model;
 pub mod next_id;
-// The single-pair Tier-2 seam (ADR 0021); the funnel it replaced lives in `experiments/tier2/`.
 // A consumer repository's pin of an external corpus's commit (ADR 0033): verify the checkout is
 // exactly it, or describe how the corpus moved since. Reads git as a local process (`diff`'s boundary).
 pub mod pin;
-// Known-answer checks of the installed binary (ADR 0034): the project's reference answers, compiled in.
+// The single-pair Tier-2 seam (ADR 0021); the funnel it replaced lives in `experiments/tier2/`.
 pub mod propose;
 pub mod root;
 // Satisfaction links (ADR 0040): a design element declares the claims it satisfies, a human records
 // the meaning each was judged against, and a later change is judged by its direction.
 pub mod satisfy;
 pub mod select;
+// Known-answer checks of the installed binary (ADR 0034): the project's reference answers, compiled in.
 pub mod selftest;
 pub mod sources;
 pub mod view;

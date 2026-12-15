@@ -1007,7 +1007,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # The install (ADR 0025): a prebuilt, checksummed binary, pinned in THIS file. Edit the four
       # pin lines at the top of the script below -- the version and the rev of the release and the SHA-256
       # of each target's tarball; take them from the release `v<VERSION>` and its `.sha256` assets the first
@@ -1288,7 +1288,7 @@ jobs:
           fi
       - name: keep the views for the reviewing agent
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: req-views
           path: req-views/
@@ -1381,7 +1381,7 @@ one thing a consumer would parse and believe. The step knows it expects **four**
 `if: always()`, `if-no-files-found: error`, the captures and the set check by **count**, so a
 coordinated removal from all three copies is still red.
 
-The upload names `actions/upload-artifact@v4`. That version is the one **runner-specific** line in
+The upload names `actions/upload-artifact@v7`. That version is the one **runner-specific** line in
 this file: check the major your runner implements (GitHub Enterprise Server may lag the hosted runners) and change it if it differs —
 the JSON files are written to `req-views/` either way, and only the upload is version-specific.
 

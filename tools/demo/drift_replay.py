@@ -102,11 +102,6 @@ class Unverifiable(Exception):
     """Nothing can be made: a renderer or an input is missing. Exit 3, never folded into a failure."""
 
 
-def die(code, message):
-    print(f"drift_replay: {message}", file=sys.stderr)
-    sys.exit(code)
-
-
 def sha256(path):
     with open(path, "rb") as handle:
         return hashlib.sha256(handle.read()).hexdigest()

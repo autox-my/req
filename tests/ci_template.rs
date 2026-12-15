@@ -387,7 +387,7 @@ fn the_ci_snippet_has_one_text_in_three_places() {
              silent-loss case this pack exists to remove",
         ),
         (
-            "actions/upload-artifact@v4",
+            "actions/upload-artifact@v7",
             1,
             "the upload: without it the documents die with the runner and no reviewing agent ever \
              reads them",

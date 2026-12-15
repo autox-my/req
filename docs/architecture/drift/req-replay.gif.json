@@ -13,7 +13,7 @@
     "docs/architecture/overview-overlay.json": "401c64d5fd9eed1d1bbfd0e586281a3e8dbcf1d1f2fe1ee642d516b0e61107b3"
   },
   "script": "tools/demo/drift_replay.py",
-  "script_sha256": "ee7ce8abdbd8cd9209aa7d28c5f3a1f048be98056ab1c760f4475ab5b0d6b092",
+  "script_sha256": "f21069505f89193b0a5ac2af2150bad295668e08ca90512b53ae250828cf1cd3",
   "chrome": "Google Chrome 159.0.8154.59",
   "ffmpeg": "ffmpeg version 9.1",
   "frame_size": [

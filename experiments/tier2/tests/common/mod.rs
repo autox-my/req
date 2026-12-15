@@ -5,10 +5,6 @@
 //! three copies of the same fixture would drift apart — which is the failure this whole
 //! project is about.
 
-// This module is compiled into *every* test target that declares `mod common;`, so a
-// helper one target does not use is not dead code — it is in use by another.
-#![allow(dead_code)]
-
 use req::model::{Rationale, Relation, rationale_digest, relations_digest};
 
 /// The full rationale a row's provenance fields stand for. The attested digest is over all

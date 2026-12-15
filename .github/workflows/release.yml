@@ -73,7 +73,7 @@ jobs:
       version: ${{ steps.version.outputs.version }}
     steps:
       - name: checkout, with the history the rev is resolved in
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -264,7 +264,7 @@ jobs:
           bash scripts/reproduce.sh --rev "$REL_FULL" --against "$1"
 
       - name: hand the three assets to the publishing job
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-out-x86_64-unknown-linux-gnu
           path: ${{ runner.temp }}/release-out
@@ -272,7 +272,7 @@ jobs:
           retention-days: 1
 
       - name: hand the release notes to the publishing job
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-notes
           path: ${{ runner.temp }}/release-notes
@@ -287,7 +287,7 @@ jobs:
       contents: read
     steps:
       - name: checkout, with the history the rev is checked against
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -400,7 +400,7 @@ jobs:
           bash scripts/reproduce.sh --rev "$REL_FULL" --against "$1"
 
       - name: hand the three assets to the publishing job
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-out-aarch64-apple-darwin
           path: ${{ runner.temp }}/release-out
@@ -416,14 +416,14 @@ jobs:
       contents: write
     steps:
       - name: receive the assets of both targets
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: release-out-*
           merge-multiple: true
           path: ${{ runner.temp }}/release-out
 
       - name: receive the release notes
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: release-notes
           path: ${{ runner.temp }}/release-notes
