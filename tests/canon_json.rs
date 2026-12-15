@@ -146,7 +146,7 @@ fn the_document_over_this_repository_has_the_envelope_and_one_claim_per_claim_by
     let doc = out.json();
     assert_eq!(doc["schema"], "req.canon/1");
     assert_eq!(doc["generator"], "canon");
-    assert_eq!(doc["rules_v"], 9);
+    assert_eq!(doc["rules_v"], req::canon::RULES_V);
 
     let loaded = req::canon::load_claims(repo()).expect("this repository loads");
     let ids: Vec<&str> = doc["claims"]

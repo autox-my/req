@@ -46,7 +46,7 @@ use crate::model::Registry;
 /// "more than" had read a lower one (GT) (R-1).
 /// Addresses computed under older rules are re-canonicalization candidates, never silently
 /// rewritten (hashing spec §5).
-pub const RULES_V: u32 = 9;
+pub const RULES_V: u32 = 10;
 /// The claim **file format's** own version (`docs/claim-format.md`), an axis that moves
 /// independently of the normalization rules: a schema bump is a migration and moves no
 /// address, while a rules bump re-derives every address. Named here, beside the other

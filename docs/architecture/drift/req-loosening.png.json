@@ -1,8 +1,8 @@
 {
   "schema": "req.drift-picture/1",
   "overlay": "docs/architecture/drift/loosening/overlay.json",
-  "overlay_sha256": "f07826cd7049cdd35c1ce2b2cb3e9e337ea28bd5ef245fde1a25e7a2935e68ba",
-  "png_sha256": "bdafa0f93fbe053741de617e86f7c5c613f87cb0909cee4c8c473773372392e7",
+  "overlay_sha256": "bbab627f543a7ef940870a42a934b6d007b14aa5e948a61272a352a13b679ee4",
+  "png_sha256": "697165322f3ce45e2539c3906b41eb3395bcea33bdea533156759c5854c3fc20",
   "viewBox": [
     970,
     762

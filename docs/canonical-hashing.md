@@ -386,6 +386,12 @@ as `req gate` lets Fail outrank Unverifiable.
 
 #### Recorded runs (append-only)
 
+- **Rules v10** — `Cargo.lock` fingerprint-path pin update (`serde`, `serde_core`, `serde_derive` `1.0.229` → `1.0.230`
+  for yanked `1.0.229`; `serde_json` `1.0.151` → `1.0.157` for `RUSTSEC-2026-0649`, `RUSTSEC-2026-0650`,
+  `RUSTSEC-2026-0659`; ADR 0036). No Tier-1 canonicalization rule changed; re-canonicalization candidates: none (zero
+  dogfood claim addresses moved). All nine `bench/results/*-rules-v10.json` records (`parity`, `external-v1`–`v4`,
+  `direction-v1`–`v4`) pass and are identical to `*-rules-v9.json` except `rules_v`.
+
 - **Direction gold set v4, rules v9** (G-1, corrected by G-1-fix and G-1-fix-2; `bench/results/direction-v4-rules-v9.json`;
   PURE, §6.1) — 2661 pairs (v3's 1827 plus 834 from a pool of 62 PURE statements, 52 of them with exactly one numbered
   comparator phrase): FMR 0/2382 (308 structurally unverifiable), FSR 0/199, hard gate PASS, **0 dangerous confusions**,

@@ -5,7 +5,7 @@
     "title": "req drift demo",
     "output": "docs/architecture-drift.html",
     "quality_profile": "standard",
-    "subtitle": "a demonstration on a copy of the corpus: REQ-0010 is loosened on the copy, the real claims are not changed · req overlay of diagram revision b0dbee4f670653fdf30f2929e8fe55612fda67bf · rules_v 9 · archify 7e45f36",
+    "subtitle": "a demonstration on a copy of the corpus: REQ-0010 is loosened on the copy, the real claims are not changed · req overlay of diagram revision b0dbee4f670653fdf30f2929e8fe55612fda67bf · rules_v 10 · archify 7e45f36",
     "repository": {
       "url": "https://github.com/autox-my/req",
       "provider": "github",
