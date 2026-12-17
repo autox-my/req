@@ -5,10 +5,12 @@
 #
 # Four things shape it, all of them load-bearing.
 #
-#   0. It runs with read-only permissions and no secret (`permissions: contents: read`, and the
-#      triggers below never include `pull_request_target`), so a pull request from a fork cannot
-#      reach a credential through it. A change that needed a secret here would be a different
-#      workflow, not an edit of this one.
+#   0. The `gate` job runs with read-only permissions and no secret (`permissions: contents: read`,
+#      and the triggers below never include `pull_request_target`), so a pull request from a fork
+#      cannot reach a credential through it. The downstream `publish-artifact` job is strictly
+#      isolated: it checks out nothing, runs no repository script, is guarded to same-repo PRs, and
+#      holds only `pull-requests: write` via `GITHUB_TOKEN` to publish the commit-pinned
+#      `verification-report` PR artifact.
 #
 #   1. scripts/check.sh resolves the toolchain from $HOME/.rustup/toolchains/<channel>-*/bin and
 #      exits 2 when it finds none. A container image that ships cargo without rustup, or that
@@ -42,7 +44,8 @@ on:
   # Manual dispatch, so a green run can be produced on demand without inventing a commit.
   workflow_dispatch:
 
-# Read-only for the whole workflow; the one job below asks for nothing more.
+# Read-only default for the whole workflow; `gate` stays strictly read-only and only the
+# isolated, fork-guarded `publish-artifact` job requests `pull-requests: write`.
 permissions:
   contents: read
 
@@ -57,6 +60,8 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
       - name: checkout
         uses: actions/checkout@v7
@@ -247,6 +252,7 @@ jobs:
           cargo fetch --locked
 
       - name: the gate — the exit code and the log both count
+        id: gate
         run: |
           set -o pipefail
           bash scripts/check.sh 2>&1 | tee /tmp/gate.log
@@ -258,3 +264,129 @@ jobs:
             exit 1
           fi
           exit $rc
+
+      - name: summarize gate output for PR artifact
+        if: always()
+        env:
+          GATE_OUTCOME: ${{ steps.gate.outcome }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import os, re, pathlib
+
+          outcome = os.environ.get("GATE_OUTCOME", "unknown")
+          head_sha = os.environ.get("HEAD_SHA", "unknown")
+          run_url = os.environ.get("RUN_URL", "")
+          log_path = pathlib.Path("/tmp/gate.log")
+
+          ansi_re = re.compile(r"\x1b\[[0-9;]*m")
+          if log_path.is_file():
+              clean_lines = [ansi_re.sub("", line) for line in log_path.read_text(errors="replace").splitlines()]
+          else:
+              clean_lines = []
+
+          steps = []
+          failed_steps = set()
+          skips = []
+          banner = ""
+          for line in clean_lines:
+              if line.startswith("== "):
+                  steps.append(line[3:].strip())
+              elif line.startswith("FAIL  "):
+                  body = line[6:].strip()
+                  failed_steps.add(body)
+              elif line.startswith("SKIP  "):
+                  skips.append(line[6:].strip())
+              elif line.startswith("GATE: "):
+                  banner = line.strip()
+
+          verdict = "GREEN" if (outcome == "success" and not skips and not failed_steps) else "RED"
+          skip_status = "PASS (0 SKIP)" if not skips else f"FAIL ({len(skips)} SKIP)"
+
+          out = [
+              f"# Verification Report — `req` ({verdict})",
+              "",
+              "| Field | Value |",
+              "|---|---|",
+              f"| **Verdict** | `{verdict}` |",
+              f"| **Commit** | `{head_sha}` |",
+              f"| **Gate Outcome** | `{outcome}` |",
+              f"| **Gate Banner** | `{banner or 'none (pre-gate failure or interrupted)'}` |",
+              f"| **SKIP Check** | `{skip_status}` |",
+              f"| **CI Run** | [GitHub Actions Run]({run_url}) |",
+              "",
+          ]
+
+          if steps:
+              out.append("## `scripts/check.sh` Step Summary")
+              out.append("")
+              out.append("| # | Step | Status |")
+              out.append("|---:|---|---|")
+              for idx, step in enumerate(steps, 1):
+                  failed = any(f.startswith(step) for f in failed_steps)
+                  status = "FAIL" if failed else "PASS"
+                  safe_step = step.replace("|", "\\|")
+                  out.append(f"| {idx} | `{safe_step}` | `{status}` |")
+              out.append("")
+          else:
+              out.append("## `scripts/check.sh` Step Summary")
+              out.append("")
+              out.append("_No `scripts/check.sh` steps recorded (a pre-gate setup step failed before `scripts/check.sh` ran)._")
+              out.append("")
+
+          if skips:
+              out.append("## Skipped Checks (Blocked)")
+              out.append("")
+              for s in skips:
+                  out.append(f"- `{s}`")
+              out.append("")
+
+          if verdict != "GREEN" and clean_lines:
+              tail = clean_lines[-80:]
+              out.append("## Failure Tail (last 80 lines)")
+              out.append("")
+              out.append("```text")
+              out.extend(tail)
+              out.append("```")
+              out.append("")
+
+          pathlib.Path("/tmp/verification-report.md").write_text("\n".join(out), encoding="utf-8")
+          PY
+
+      - name: upload verification report for isolated publisher
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: verification-report
+          path: /tmp/verification-report.md
+          retention-days: 1
+          if-no-files-found: error
+
+  publish-artifact:
+    needs: [gate]
+    if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: download verification report
+        uses: actions/download-artifact@v8
+        with:
+          name: verification-report
+
+      - name: publish verification-report PR artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          gh extension install github/gh-pr-artifact
+          gh pr-artifact publish "$PR_URL" \
+            --name verification-report \
+            --commit "$HEAD_SHA" \
+            --body-file verification-report.md

@@ -309,17 +309,153 @@ fn ci_is_read_only_and_references_no_secret() {
         vec!["contents: read".to_owned()],
         "{CI}: `permissions: contents: read` at the top level, nothing broader"
     );
-    forbid(CI, &text, ": write", "CI holds no write permission");
+    let gate = job_block(&text, "gate");
+    assert!(
+        gate.contains("contents: read") && !gate.contains(": write"),
+        "{CI}: the `gate` job runs the PR's code and holds `contents: read`, never write:\n{gate}"
+    );
     forbid(
         CI,
-        &text,
+        &gate,
         "secrets.",
-        "CI references no secret: a fork's pull request must not reach one",
+        "the `gate` job references no secret: a fork's pull request must not reach one",
     );
-    forbid(CI, &text, "GITHUB_TOKEN", "CI does not use the token");
+    forbid(
+        CI,
+        &gate,
+        "GITHUB_TOKEN",
+        "the `gate` job does not use the token",
+    );
+    forbid(
+        CI,
+        &gate,
+        "GH_TOKEN",
+        "the `gate` job does not use the token",
+    );
+    // Every `secrets.` reference in ci.yml must be the run's own GITHUB_TOKEN (never a repository secret).
+    for (at, _) in text.match_indices("secrets.") {
+        assert!(
+            text[at..].starts_with("secrets.GITHUB_TOKEN"),
+            "{CI}: no repository secret may be referenced; only secrets.GITHUB_TOKEN is allowed, found `{}`",
+            text[at..].lines().next().unwrap_or("")
+        );
+    }
     assert!(
         text.lines().any(|line| line.trim() == "gate:"),
         "{CI}: the job id stays `gate`, the name branch protection requires"
+    );
+}
+
+#[test]
+fn ci_publish_artifact_job_is_isolated_and_fork_guarded() {
+    let text = code(CI);
+    let gate = job_block(&text, "gate");
+    let publish = job_block(&text, "publish-artifact");
+
+    // Gate uploads the verification report summary unconditionally (even on red).
+    require(
+        CI,
+        &gate,
+        "actions/upload-artifact@",
+        "the `gate` job uploads the verification report for the isolated publisher",
+    );
+    require(
+        CI,
+        &gate,
+        "retention-days: 1",
+        "transient CI hand-off artifacts use 1-day retention",
+    );
+
+    // Downstream publish-artifact job is isolated, fork-guarded, and holds only pull-requests: write.
+    require(
+        CI,
+        &publish,
+        "needs: [gate]",
+        "publish-artifact runs strictly after `gate`",
+    );
+    require(
+        CI,
+        &publish,
+        "github.event.pull_request.head.repo.full_name == github.repository",
+        "publish-artifact must never run with write permissions on fork PRs",
+    );
+    require(
+        CI,
+        &publish,
+        "github.event_name == 'pull_request'",
+        "publish-artifact only runs on pull_request events",
+    );
+    require(
+        CI,
+        &publish,
+        "always()",
+        "publish-artifact still publishes RED verification reports when `gate` fails",
+    );
+    assert!(
+        publish.contains("contents: read") && publish.contains("pull-requests: write"),
+        "{CI}: `publish-artifact` holds `contents: read` and `pull-requests: write`:\n{publish}"
+    );
+    assert_eq!(
+        text.matches(": write").count(),
+        1,
+        "{CI}: exactly one write permission in the whole workflow (`pull-requests: write` in `publish-artifact`)"
+    );
+    for broader in [
+        "contents: write",
+        "write-all",
+        "id-token",
+        "packages:",
+        "actions:",
+    ] {
+        forbid(
+            CI,
+            &text,
+            broader,
+            "CI must never hold broader write scopes than `pull-requests: write` in `publish-artifact`",
+        );
+    }
+    // Isolation: publish-artifact never checks out or executes repository code.
+    forbid(
+        CI,
+        &publish,
+        "actions/checkout",
+        "publish-artifact checks out nothing: it must not be able to run untrusted PR code",
+    );
+    forbid(
+        CI,
+        &publish,
+        "scripts/",
+        "publish-artifact runs no script from the repository tree",
+    );
+    require(
+        CI,
+        &publish,
+        "actions/download-artifact@",
+        "publish-artifact downloads the report uploaded by `gate`",
+    );
+    require(
+        CI,
+        &publish,
+        "gh extension install github/gh-pr-artifact",
+        "publish-artifact installs the official gh-pr-artifact extension",
+    );
+    require(
+        CI,
+        &publish,
+        "gh pr-artifact publish",
+        "publish-artifact publishes the commit-pinned verification-report",
+    );
+    require(
+        CI,
+        &publish,
+        "--name verification-report",
+        "publish-artifact uses the standard fixed slot name `verification-report`",
+    );
+    require(
+        CI,
+        &publish,
+        "github.event.pull_request.head.sha",
+        "publish-artifact pins the artifact to the PR head commit SHA",
     );
 }
 
