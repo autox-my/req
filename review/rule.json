@@ -81,7 +81,7 @@
     },
     {
       "path": ".github/**",
-      "rule": "Workflow and runner changes alter what CI can enforce. A relaxation of the gate, a removal of a fail-closed check or a new untethered provider input is a finding. `ci.yml` runs `scripts/check.sh` read-only with no secret (ADR 0029 §7, pinned by `tests/release_workflow.rs`): a secret, a write permission or a `pull_request_target` trigger there is a finding; `release.yml` is the one workflow that may write, and only in its publish job.\n\nAlso apply the built-in system rubric for YAML (spelling in `yaml-keys`; the content of `yaml-values` is ignored): a custom rule REPLACES the system rubric for matched paths. Run `ocr delegate rule --format json .github/workflows/ci.yml` without --rule to see the built-in checklist."
+      "rule": "Workflow and runner changes alter what CI can enforce. A relaxation of the gate, a removal of a fail-closed check or a new untethered provider input is a finding. `ci.yml`'s `gate` job runs `scripts/check.sh` read-only with no secret (ADR 0029 §7, pinned by `tests/release_workflow.rs`): a secret, a write permission or a `pull_request_target` trigger there is a finding; only the isolated, fork-guarded `publish-artifact` job (no checkout, no repo scripts) may hold `pull-requests: write` via `GITHUB_TOKEN`, and `release.yml` may hold `contents: write` only in its publish job.\n\nAlso apply the built-in system rubric for YAML (spelling in `yaml-keys`; the content of `yaml-values` is ignored): a custom rule REPLACES the system rubric for matched paths. Run `ocr delegate rule --format json .github/workflows/ci.yml` without --rule to see the built-in checklist."
     },
     {
       "path": "Cargo.toml",
