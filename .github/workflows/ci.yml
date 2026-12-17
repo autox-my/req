@@ -279,6 +279,7 @@ jobs:
           outcome = os.environ.get("GATE_OUTCOME", "unknown")
           head_sha = os.environ.get("HEAD_SHA", "unknown")
           run_url = os.environ.get("RUN_URL", "")
+          workspace = os.environ.get("GITHUB_WORKSPACE", "").rstrip("/")
           log_path = pathlib.Path("/tmp/gate.log")
 
           ansi_re = re.compile(r"\x1b\[[0-9;]*m")
@@ -327,7 +328,8 @@ jobs:
               for idx, step in enumerate(steps, 1):
                   failed = any(f.startswith(step) for f in failed_steps)
                   status = "FAIL" if failed else "PASS"
-                  safe_step = step.replace("|", "\\|")
+                  display_step = step.replace(f"{workspace}/", "") if workspace else step
+                  safe_step = display_step.replace("|", "\\|")
                   out.append(f"| {idx} | `{safe_step}` | `{status}` |")
               out.append("")
           else:
